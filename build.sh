@@ -14,7 +14,8 @@ python3 build_xdxf.py src/dict-es-es.df dist/diccionario-es.xdxf
 # 2b. El mismo diccionario en StarDict, para los mini lectores con CrossPoint (definiciones en HTML).
 #     Comprimido para que pockit.yous.dev lo baje e instale en el lector con un toque.
 rm -rf dist/crosspoint && mkdir -p dist/crosspoint
-python3 xdxf_a_stardict.py dist/diccionario-es.xdxf dist/crosspoint/Diccionario-espanol
+rm -rf dist/web
+python3 xdxf_a_stardict.py dist/diccionario-es.xdxf dist/crosspoint/Diccionario-espanol dist/web
 gzip -9 dist/crosspoint/Diccionario-espanol.dict dist/crosspoint/Diccionario-espanol.idx
 (cd dist/crosspoint && mkdir -p zip/Diccionario-espanol && gunzip -c Diccionario-espanol.dict.gz > zip/Diccionario-espanol/Diccionario-espanol.dict \
   && gunzip -c Diccionario-espanol.idx.gz > zip/Diccionario-espanol/Diccionario-espanol.idx && cp Diccionario-espanol.ifo zip/Diccionario-espanol/ \

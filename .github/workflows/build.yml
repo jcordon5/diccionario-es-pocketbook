@@ -33,3 +33,13 @@ jobs:
           for f in Diccionario-espanol.ifo Diccionario-espanol.idx.gz Diccionario-espanol.dict.gz; do
             curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@crosspoint/$f" > /dev/null || true
           done
+      # Rama «web»: el diccionario en trozos pequeños, para ver definiciones en pockit.yous.dev (Tu lectura → Palabras)
+      - name: Publicar para la web
+        run: |
+          cd dist/web
+          git init -q -b web
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Trozos de ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" web
