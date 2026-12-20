@@ -17,6 +17,19 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           tag="v$(date +%Y.%m.%d)"
-          gh release create "$tag" dist/diccionario-es.dic \
+          gh release create "$tag" dist/diccionario-es.dic dist/diccionario-es-crosspoint.zip \
             --title "Diccionario de español · $(date +%d/%m/%Y)" \
-            --notes "Wikcionario en español actualizado a $(date +%d/%m/%Y). Instálalo copiando el archivo a system/dictionaries."
+            --notes "Wikcionario en español actualizado a $(date +%d/%m/%Y). PocketBook: copia diccionario-es.dic a system/dictionaries. Mini lectores con CrossPoint: descomprime el zip en la carpeta dictionaries de la tarjeta (o instálalo desde pockit.yous.dev)."
+      # Rama «crosspoint»: lo que instala pockit.yous.dev (por jsDelivr, que deja leerlo desde el navegador)
+      - name: Publicar para CrossPoint
+        run: |
+          cd dist/crosspoint
+          git init -q -b crosspoint
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "StarDict de ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" crosspoint
+          for f in Diccionario-espanol.ifo Diccionario-espanol.idx.gz Diccionario-espanol.dict.gz; do
+            curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@crosspoint/$f" > /dev/null || true
+          done

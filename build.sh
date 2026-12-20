@@ -11,6 +11,15 @@ bunzip2 -kf src/dict-es-es.df.bz2
 # 2. Maquetación propia → XDXF con HTML
 python3 build_xdxf.py src/dict-es-es.df dist/diccionario-es.xdxf
 
+# 2b. El mismo diccionario en StarDict, para los mini lectores con CrossPoint (definiciones en HTML).
+#     Comprimido para que pockit.yous.dev lo baje e instale en el lector con un toque.
+rm -rf dist/crosspoint && mkdir -p dist/crosspoint
+python3 xdxf_a_stardict.py dist/diccionario-es.xdxf dist/crosspoint/Diccionario-espanol
+gzip -9 dist/crosspoint/Diccionario-espanol.dict dist/crosspoint/Diccionario-espanol.idx
+(cd dist/crosspoint && mkdir -p zip/Diccionario-espanol && gunzip -c Diccionario-espanol.dict.gz > zip/Diccionario-espanol/Diccionario-espanol.dict \
+  && gunzip -c Diccionario-espanol.idx.gz > zip/Diccionario-espanol/Diccionario-espanol.idx && cp Diccionario-espanol.ifo zip/Diccionario-espanol/ \
+  && (cd zip && zip -qr ../../diccionario-es-crosspoint.zip Diccionario-espanol) && rm -rf zip)
+
 # 3. Reglas de ordenación y de formas del español para PocketBook (Markismus/LanguageFilesPocketbookConverter)
 #    + nuestros metadatos (nombre e idiomas es → es, para que el lector lo clasifique como español)
 [ -d tools/langfiles ] || git clone -q --depth 1 https://github.com/Markismus/LanguageFilesPocketbookConverter.git tools/langfiles

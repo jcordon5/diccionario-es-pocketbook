@@ -50,6 +50,8 @@ Etimología: Voz expresiva.
 
 Aparece en la categoría Español → Español. Para quitarlo, borra el archivo.
 
+**¿Mini lector con CrossPoint (Xteink, reTerminal Sticky, EEGO…)?** Descarga `diccionario-es-crosspoint.zip` de la [última versión](../../releases/latest) y descomprímelo en la carpeta `dictionaries` de la tarjeta, o instálalo con un toque desde [pockit.yous.dev](https://pockit.yous.dev). Es el mismo diccionario en formato StarDict, con las formas («fuimos» lleva a *ir* y *ser*).
+
 **¿Kindle o Kobo?** Este archivo es solo para PocketBook. Para Kindle y Kobo, [reader.dict](https://www.reader-dict.com/download/es) publica gratis el mismo Wikcionario en sus formatos.
 
 ## Cómo se ha hecho
