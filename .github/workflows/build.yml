@@ -19,7 +19,8 @@ jobs:
           tag="v$(date +%Y.%m.%d)"
           gh release create "$tag" dist/diccionario-es.dic dist/diccionario-es-crosspoint.zip \
             --title "Diccionario de español · $(date +%d/%m/%Y)" \
-            --notes "Wikcionario en español actualizado a $(date +%d/%m/%Y). PocketBook: copia diccionario-es.dic a system/dictionaries. Mini lectores con CrossPoint: descomprime el zip en la carpeta dictionaries de la tarjeta (o instálalo desde pockit.yous.dev)."
+            --notes "Wikcionario en español actualizado a $(date +%d/%m/%Y). PocketBook: copia diccionario-es.dic a system/dictionaries. Mini lectores con CrossPoint: descomprime el zip en la carpeta dictionaries de la tarjeta (o instálalo desde pockit.yous.dev)." \
+            || gh release upload "$tag" dist/diccionario-es.dic dist/diccionario-es-crosspoint.zip --clobber   # otra vez el mismo día: se reemplaza
       # Rama «crosspoint»: lo que instala pockit.yous.dev (por jsDelivr, que deja leerlo desde el navegador)
       - name: Publicar para CrossPoint
         run: |
